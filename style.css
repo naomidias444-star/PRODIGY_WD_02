@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+  linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+  overflow:hidden;
+}
+
+/* Animated background circles */
+
+body::before,
+body::after{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  filter:blur(100px);
+  z-index:-1;
+  animation:move 8s infinite alternate;
+}
+
+body::before{
+  background:#00e5ff;
+  top:-100px;
+  left:-100px;
+}
+
+body::after{
+  background:#ff00e6;
+  bottom:-100px;
+  right:-100px;
+}
+
+@keyframes move{
+  from{
+    transform:translateY(0px);
+  }
+  to{
+    transform:translateY(40px);
+  }
+}
+
+.container{
+  width:420px;
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+
+  background:rgba(255,255,255,0.08);
+
+  border:1px solid rgba(255,255,255,0.2);
+
+  backdrop-filter:blur(15px);
+
+  box-shadow:
+  0 8px 32px rgba(0,0,0,0.37);
+}
+
+h1{
+  color:white;
+  margin-bottom:25px;
+  font-size:42px;
+  letter-spacing:2px;
+}
+
+.time{
+  font-size:65px;
+  font-weight:bold;
+  margin-bottom:30px;
+  color:white;
+
+  text-shadow:
+  0 0 10px #00e5ff,
+  0 0 20px #00e5ff,
+  0 0 40px #00e5ff;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+button{
+  padding:13px 22px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:600;
+  color:white;
+  transition:0.3s ease;
+}
+
+button:hover{
+  transform:translateY(-4px) scale(1.05);
+
+  box-shadow:
+  0 0 15px rgba(255,255,255,0.5);
+}
+
+/* Individual button colors */
+
+button:nth-child(1){
+  background:#00c853;
+}
+
+button:nth-child(2){
+  background:#ff9100;
+}
+
+button:nth-child(3){
+  background:#ff1744;
+}
+
+button:nth-child(4){
+  background:#2979ff;
+}
+
+.laps{
+  margin-top:30px;
+  text-align:left;
+}
+
+.laps h2{
+  color:white;
+  margin-bottom:12px;
+  text-align:center;
+}
+
+#lapsList{
+  max-height:200px;
+  overflow-y:auto;
+  list-style:none;
+  padding-right:5px;
+}
+
+/* Scrollbar */
+
+#lapsList::-webkit-scrollbar{
+  width:6px;
+}
+
+#lapsList::-webkit-scrollbar-thumb{
+  background:#00e5ff;
+  border-radius:10px;
+}
+
+#lapsList li{
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+
+  padding:12px;
+  margin-bottom:10px;
+
+  border-radius:10px;
+
+  color:white;
+
+  backdrop-filter:blur(10px);
+
+  transition:0.3s;
+}
+
+#lapsList li:hover{
+  transform:scale(1.02);
+
+  background:rgba(255,255,255,0.18);
+}
+
